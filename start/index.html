@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .box {
+            background-color: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<div class="box">
+    <h1>Workshop Registration</h1>
+    <p>Thanmay BD | 4PM24CS165</p>
+    <p id="status">Starting the server. Please wait, it may take up to one minute.</p>
+    <p><a href="https://saturday-workshops.onrender.com">Open the registration form</a></p>
+</div>
+
+<script>
+
+// The free server sleeps when nobody uses it.
+// So this page checks the server again and again, and then opens the form.
+
+function checkServer() {
+
+    $.get("https://saturday-workshops.onrender.com/health.php")
+        .done(function() {
+            $("#status").text("Server is ready. Opening the form...");
+            window.location = "https://saturday-workshops.onrender.com";
+        })
+        .fail(function() {
+            setTimeout(checkServer, 3000);
+        });
+}
+
+$(document).ready(function() {
+    checkServer();
+});
+
+</script>
+
+</body>
+</html>
